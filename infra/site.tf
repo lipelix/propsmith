@@ -19,4 +19,9 @@ resource "cloudflare_web_analytics_site" "site" {
   account_id   = var.cloudflare_account_id
   host         = cloudflare_pages_project.site.subdomain
   auto_install = false
+
+  # The provider does not read host back on import, and a changed host replaces the site (and its token).
+  lifecycle {
+    ignore_changes = [host]
+  }
 }

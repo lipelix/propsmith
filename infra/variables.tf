@@ -1,3 +1,14 @@
+variable "state_bucket" {
+  description = "Bucket holding the state (backend, versions.tf)"
+  type        = string
+}
+
+variable "state_passphrase" {
+  description = "Passphrase the state and plans are encrypted with, at least 16 characters"
+  type        = string
+  sensitive   = true
+}
+
 # The Cloudflare account that owns the site: Account · Cloudflare Pages · Edit and
 # Account · Account Settings · Edit (creates the Web Analytics site, API rum/site_info). Used only to apply this stack.
 variable "cloudflare_api_token" {
