@@ -12,3 +12,4 @@ site/public/data
 infra/.terraform/
 infra/*.tfstate*
 infra/env.auto.tfvars
+infra/local.env

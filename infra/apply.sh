@@ -3,6 +3,7 @@
 # first publish. It asks for the four values one by one, hides the tokens while you type and keeps them in the macOS
 # Keychain (service "propsmith-infra"), so the next run asks nothing. They reach OpenTofu through the environment of
 # the run only: nothing is written to a file in the repository and nothing lands in the shell history.
+# The state backend's values (bucket, its S3 keys, the state passphrase) come from infra/local.env.
 #
 #   ./infra/apply.sh            use the saved values (ask for missing ones), show the plan, ask, apply, offer to publish
 #   ./infra/apply.sh --plan     show the plan only
@@ -126,74 +127,36 @@ if [ "$TF_VAR_cloudflare_api_token" = "$TF_VAR_pages_deploy_token" ]; then
   echo "Note: the admin and the deploy token are the same. It works, but CI then holds more rights than it needs."
 fi
 
-echo
-echo "State lives in Terraform Cloud (organization lipelix, workspace propsmith)."
-# OpenTofu's remote backend creates a missing workspace with its own version number, which Terraform Cloud does not
-# know ("does not resolve to a version of Terraform"). So the workspace is created here first, through the API, with
-# local execution: Terraform Cloud then only keeps the state and never needs a version of its own.
-create_workspace() {
-  local credentials="$HOME/.terraform.d/credentials.tfrc.json" token status
-  command -v python3 >/dev/null 2>&1 || { echo "Missing required tool: python3" >&2; return 1; }
-  [ -f "$credentials" ] || { echo "No Terraform Cloud login found ($credentials): run tofu login app.terraform.io" >&2; return 1; }
-  token="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["credentials"]["app.terraform.io"]["token"])' "$credentials")"
-  status="$(curl -sS -o /tmp/propsmith-workspace.json -w '%{http_code}' \
-    -X POST "https://app.terraform.io/api/v2/organizations/lipelix/workspaces" \
-    -H "Authorization: Bearer $token" -H "Content-Type: application/vnd.api+json" \
-    -d '{"data":{"type":"workspaces","attributes":{"name":"propsmith","execution-mode":"local"}}}')"
-  if [ "$status" = "201" ]; then
-    echo "Created the Terraform Cloud workspace propsmith (local execution)."
-  else
-    echo "Terraform Cloud refused to create the workspace (HTTP $status):" >&2
-    cat /tmp/propsmith-workspace.json >&2; echo >&2
-    echo "Create it by hand: app.terraform.io -> lipelix -> New -> Workspace -> CLI-driven -> name propsmith," >&2
-    echo "then Settings -> General -> Execution Mode: Local. Then run this script again." >&2
-    rm -f /tmp/propsmith-workspace.json
-    return 1
-  fi
-  rm -f /tmp/propsmith-workspace.json
-}
-
-INIT_LOG="$(mktemp -t propsmith-init)"
-init() { tofu init -input=false >"$INIT_LOG" 2>&1; }
-if ! init; then
-  if grep -q "does not resolve to a version of Terraform" "$INIT_LOG"; then
-    echo "The workspace does not exist yet."
-    create_workspace
-    init || { cat "$INIT_LOG" >&2; rm -f "$INIT_LOG"; exit 1; }
-  elif grep -qiE "token|unauthorized|credentials|login" "$INIT_LOG"; then
-    echo "Not logged in to Terraform Cloud. Logging in (a browser opens; paste the token it gives you):"
-    tofu login app.terraform.io
-    if ! init; then
-      if grep -q "does not resolve to a version of Terraform" "$INIT_LOG"; then
-        create_workspace
-        init || { cat "$INIT_LOG" >&2; rm -f "$INIT_LOG"; exit 1; }
-      else
-        cat "$INIT_LOG" >&2; rm -f "$INIT_LOG"; exit 1
-      fi
-    fi
-  else
-    cat "$INIT_LOG" >&2
-    rm -f "$INIT_LOG"
+# The state backend (versions.tf) takes its values from infra/local.env (gitignored, template local.env.example):
+# the bucket's S3 keys, the bucket and the passphrase the state is encrypted with.
+unset AWS_PROFILE AWS_DEFAULT_PROFILE AWS_SESSION_TOKEN AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
+if [ ! -f local.env ]; then
+  echo "Missing infra/local.env: copy infra/local.env.example and fill it in." >&2
+  exit 1
+fi
+# shellcheck source=/dev/null
+. ./local.env
+for name in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY TF_VAR_state_bucket TF_VAR_state_passphrase; do
+  if [ -z "${!name:-}" ]; then
+    echo "Missing required value in infra/local.env: $name" >&2
     exit 1
   fi
+done
+export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY TF_VAR_state_bucket TF_VAR_state_passphrase
+
+echo
+INIT_LOG="$(mktemp -t propsmith-init)"
+if ! tofu init -input=false >"$INIT_LOG" 2>&1; then
+  cat "$INIT_LOG" >&2
+  rm -f "$INIT_LOG"
+  exit 1
 fi
 rm -f "$INIT_LOG"
-
-remote_hint() {
-  cat >&2 <<'HINT'
-
-If the error says the variables have no value or that saving a plan is not supported, the Terraform Cloud workspace
-runs remotely and never sees what you typed. Set it to local execution once:
-  app.terraform.io -> lipelix -> Workspaces -> propsmith -> Settings -> General -> Execution Mode: Local
-then run this script again.
-HINT
-}
 
 PLAN="$(mktemp -t propsmith-plan)"
 trap 'rm -f "$PLAN"' EXIT
 echo
 if ! tofu plan -input=false -out="$PLAN"; then
-  remote_hint
   echo "If a token was refused (wrong, expired, missing a permission): ./infra/apply.sh --reset asks for them again." >&2
   exit 1
 fi
