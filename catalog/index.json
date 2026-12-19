@@ -319,6 +319,22 @@
       "inputHash": "538f599a72075ecc93e740eb2369eab90b042dda55785667a45ea6b66091b23e"
     },
     {
+      "id": "bolt_case",
+      "name": "Crossbow bolt case",
+      "description": "A bolt case for a crossbow, 0.42 m tall: a stiff leather box a little narrower at its darker foot, an iron band round its mouth, the fletched ends of a dozen bolts showing out of it, stitched seams and a belt loop on its back (+y).",
+      "category": "container",
+      "family": "quiver",
+      "tags": ["boxy", "combat", "hunting", "iron", "leather", "wood", "worn"],
+      "aliases": ["bolt case", "bolt quiver", "crossbow quiver"],
+      "variants": ["bolt_case"],
+      "size": { "x": 0.15, "y": 0.1, "z": 0.45 },
+      "anchors": [],
+      "closed": false,
+      "source": "handwritten",
+      "licence": "CC0-1.0",
+      "inputHash": "c87ce1fb1675265b9a9aceb63471c430d74f1c09961e552d4a8dfa44ee268bdd"
+    },
+    {
       "id": "bones_pile",
       "name": "Pile of bones",
       "description": "A loose heap of old yellowed human bones about 0.9 m across and 0.4 m high: several skulls, long bones, ribs and a jaw piled on the floor, with a few bones scattered around it.",
@@ -2163,6 +2179,31 @@
       "inputHash": "c748c50904cc427318aad79ce6118e835ff9de0641144e03983a860e4855afb0"
     },
     {
+      "id": "holy_symbol",
+      "name": "Holy symbol amulet",
+      "description": "A holy symbol worn as an amulet, 7 cm across: a round bronze disc with a raised rim and a sun of eight rays round a domed boss on its face, a bail on top and a short cord loop through it. It stands on its rim as it hangs, its face to -y.",
+      "category": "decor",
+      "family": "amulet",
+      "tags": [
+        "cloth",
+        "gold",
+        "magic",
+        "ornate",
+        "round",
+        "small",
+        "temple",
+        "worship"
+      ],
+      "aliases": ["holy symbol", "medallion", "pendant", "sun disc"],
+      "variants": ["holy_symbol"],
+      "size": { "x": 0.1, "y": 0.05, "z": 0.15 },
+      "anchors": [],
+      "closed": false,
+      "source": "handwritten",
+      "licence": "CC0-1.0",
+      "inputHash": "c22002b8407754e77e896ea94377c79194fe932b36c39d347d82fc541f5d2c29"
+    },
+    {
       "id": "ivy_creeper",
       "name": "Ivy creeper",
       "description": "A low strip of overlapping pointed ivy leaves on thin woody vines along the foot of a wall: flat and tall at the back where it hugs the wall, with a few runners climbing higher, spilling forward and down to the ground in front, uneven along its length and tapering off at both ends. Dark green inside, olive, and lit yellow-green on the top and rims; variants are a 1.5 m and a 0.8 m strip.",
@@ -2191,6 +2232,31 @@
       "source": "generated",
       "licence": "CC0-1.0",
       "inputHash": "9615afd9ae1576b6da429cdfce55002bc0812b64d7656ba0a32e43a6892ae144"
+    },
+    {
+      "id": "javelin",
+      "name": "Javelin",
+      "description": "A javelin, 1.5 m from butt to point (the short class of spears): a light ash shaft on a small iron ferrule, a leather wrap bound with cord at its balance where the hand throws it, an iron socket and a narrow leaf-shaped steel head. It stands on its butt as held, shaft along +z, the head's edges to ±x.",
+      "category": "weapon",
+      "family": "spear",
+      "tags": [
+        "combat",
+        "hunting",
+        "leather",
+        "long",
+        "plain",
+        "steel",
+        "wood"
+      ],
+      "aliases": ["dart", "pilum", "throwing spear"],
+      "variants": ["javelin"],
+      "size": { "x": 0.05, "y": 0.05, "z": 1.55 },
+      "anchors": [],
+      "closed": false,
+      "grip": { "points": ["main"], "hand": 0.085 },
+      "source": "handwritten",
+      "licence": "CC0-1.0",
+      "inputHash": "d51c7c0f1a1590b2caa7740c993a222accd1bd56b60b31a4bedce358221561ab"
     },
     {
       "id": "keg_rack",

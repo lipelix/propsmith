@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "holy_symbol",
+  "name": "Holy symbol amulet",
+  "description": "A holy symbol worn as an amulet, 7 cm across: a round bronze disc with a raised rim and a sun of eight rays round a domed boss on its face, a bail on top and a short cord loop through it. It stands on its rim as it hangs, its face to -y.",
+  "category": "decor",
+  "family": "amulet",
+  "tags": [
+    "gold",
+    "cloth",
+    "temple",
+    "worship",
+    "magic",
+    "small",
+    "ornate",
+    "round"
+  ],
+  "aliases": ["holy symbol", "pendant", "medallion", "sun disc"],
+  "variants": ["holy_symbol"],
+  "size": {
+    "x": 0.1,
+    "y": 0.05,
+    "z": 0.15
+  },
+  "anchors": [],
+  "closed": false,
+  "provenance": {
+    "source": "handwritten"
+  },
+  "licence": "CC0-1.0"
+}

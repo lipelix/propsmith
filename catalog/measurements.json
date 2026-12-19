@@ -398,6 +398,30 @@
         }
       ]
     },
+    "bolt_case": {
+      "inputHash": "c87ce1fb1675265b9a9aceb63471c430d74f1c09961e552d4a8dfa44ee268bdd",
+      "libVersion": 1,
+      "blender": "5.2.2 LTS",
+      "variants": [
+        {
+          "id": "bolt_case",
+          "tris": 1536,
+          "bbox": { "min": [-0.058, -0.043, 0], "max": [0.058, 0.051, 0.4288] },
+          "origin": [0, 0, 0],
+          "nonManifoldEdges": 0,
+          "materials": [
+            { "name": "bolt_case_bolt", "source": "palette" },
+            { "name": "bolt_case_fletching", "source": "palette" },
+            { "name": "bolt_case_iron", "source": "palette" },
+            { "name": "bolt_case_leather", "source": "palette" },
+            { "name": "bolt_case_leather_dark", "source": "palette" },
+            { "name": "bolt_case_stitching", "source": "palette" }
+          ],
+          "anchors": [],
+          "textures": []
+        }
+      ]
+    },
     "bones_pile": {
       "inputHash": "31151cb03cae294e12865b63f4a0b12e6e3a55087aaf1a9b26da654d1b00b676",
       "libVersion": 1,
@@ -2748,6 +2772,30 @@
         }
       ]
     },
+    "holy_symbol": {
+      "inputHash": "c22002b8407754e77e896ea94377c79194fe932b36c39d347d82fc541f5d2c29",
+      "libVersion": 1,
+      "blender": "5.2.2 LTS",
+      "variants": [
+        {
+          "id": "holy_symbol",
+          "tris": 1904,
+          "bbox": {
+            "min": [-0.0352, -0.0066, -0.0002],
+            "max": [0.0352, 0.0066, 0.1082]
+          },
+          "origin": [0, 0, 0],
+          "nonManifoldEdges": 0,
+          "materials": [
+            { "name": "holy_symbol_bronze", "source": "palette" },
+            { "name": "holy_symbol_bronze_dark", "source": "palette" },
+            { "name": "holy_symbol_cord", "source": "palette" }
+          ],
+          "anchors": [],
+          "textures": []
+        }
+      ]
+    },
     "ivy_creeper": {
       "inputHash": "9615afd9ae1576b6da429cdfce55002bc0812b64d7656ba0a32e43a6892ae144",
       "libVersion": 1,
@@ -2790,6 +2838,40 @@
           ],
           "anchors": [],
           "textures": []
+        }
+      ]
+    },
+    "javelin": {
+      "inputHash": "d51c7c0f1a1590b2caa7740c993a222accd1bd56b60b31a4bedce358221561ab",
+      "libVersion": 1,
+      "blender": "5.2.2 LTS",
+      "variants": [
+        {
+          "id": "javelin",
+          "tris": 1288,
+          "bbox": {
+            "min": [-0.0182, -0.0182, 0],
+            "max": [0.0182, 0.0182, 1.502]
+          },
+          "origin": [0, 0, 0],
+          "nonManifoldEdges": 0,
+          "materials": [
+            { "name": "javelin_cord", "source": "palette" },
+            { "name": "javelin_iron", "source": "palette" },
+            { "name": "javelin_leather", "source": "palette" },
+            { "name": "javelin_shaft", "source": "palette" },
+            { "name": "javelin_steel", "source": "palette" }
+          ],
+          "anchors": [],
+          "textures": [],
+          "grips": [
+            {
+              "name": "main",
+              "at": [0, 0, 0.62],
+              "axis": [0, 0, 1],
+              "radius": 0.0143
+            }
+          ]
         }
       ]
     },
