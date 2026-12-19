@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "bolt_case",
+  "name": "Crossbow bolt case",
+  "description": "A bolt case for a crossbow, 0.42 m tall: a stiff leather box a little narrower at its darker foot, an iron band round its mouth, the fletched ends of a dozen bolts showing out of it, stitched seams and a belt loop on its back (+y).",
+  "category": "container",
+  "family": "quiver",
+  "tags": ["leather", "iron", "wood", "combat", "hunting", "boxy", "worn"],
+  "aliases": ["bolt case", "bolt quiver", "crossbow quiver"],
+  "variants": ["bolt_case"],
+  "size": {
+    "x": 0.15,
+    "y": 0.1,
+    "z": 0.45
+  },
+  "anchors": [],
+  "closed": false,
+  "provenance": {
+    "source": "handwritten"
+  },
+  "licence": "CC0-1.0"
+}

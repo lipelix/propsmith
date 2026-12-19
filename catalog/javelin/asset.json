@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "javelin",
+  "name": "Javelin",
+  "description": "A javelin, 1.5 m from butt to point (the short class of spears): a light ash shaft on a small iron ferrule, a leather wrap bound with cord at its balance where the hand throws it, an iron socket and a narrow leaf-shaped steel head. It stands on its butt as held, shaft along +z, the head's edges to ±x.",
+  "category": "weapon",
+  "family": "spear",
+  "tags": ["wood", "steel", "leather", "combat", "hunting", "long", "plain"],
+  "aliases": ["throwing spear", "dart", "pilum"],
+  "variants": ["javelin"],
+  "size": {
+    "x": 0.05,
+    "y": 0.05,
+    "z": 1.55
+  },
+  "anchors": [],
+  "closed": false,
+  "grip": {
+    "points": ["main"],
+    "hand": 0.085
+  },
+  "provenance": {
+    "source": "handwritten"
+  },
+  "licence": "CC0-1.0"
+}
